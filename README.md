@@ -196,3 +196,16 @@ If you use or build on this work, cite the repository:
 ## Acknowledgements
 
 This work builds on publicly available benchmark resources and research on LLM routing and model selection. Please consult the relevant upstream sources and their license terms before reusing benchmark data.
+
+## Research 3 — Cost–Accuracy Routing Evaluation
+
+The repository also contains a separate cost–accuracy evaluation of a lightweight cluster-based LLM router.
+
+- [Research 3 documentation index](./research3/README.md)
+- [Version 1 research report](./research3/RESEARCH3_VERSION_1_REPORT.md)
+- [Version 2 roadmap](./research3/RESEARCH3_VERSION_2_ROADMAP.md)
+- [BGE tokenizer audit](./research3/audits/tokenizer_audit.json)
+
+Version 1 evaluates 420 fit and 104 validation observations across ArenaHard Coding, Creative Writing, and Math. The configured BGE-small tokenizer has a 512-token limit; 87/524 queries (16.60%) exceeded it. Results are validation-only and do not establish external generalization or production performance.
+
+This Research 3 workstream is documented separately from the earlier lexical-feature cross-benchmark transfer study above.
