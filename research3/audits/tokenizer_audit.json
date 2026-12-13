@@ -1,0 +1,83 @@
+{
+  "audit_name": "BGE-small 512-token truncation audit",
+  "model": "BAAI/bge-small-en-v1.5",
+  "tokenizer_source": "Cached FastEmbed tokenizer.json",
+  "tokenizer_limit": 512,
+  "truncation_direction": "right",
+  "method": "Independent tokenizer copies were loaded from the cached tokenizer.json. One copy had truncation disabled to measure full query lengths; the other used right truncation at 512 tokens. Counts include tokenizer special tokens.",
+  "train_fit": {
+    "rows": 420,
+    "exceeding_512": 68,
+    "exceedance_rate_percent": 16.19,
+    "mean_raw_tokens": 352.33,
+    "mean_truncated_tokens": 180.84,
+    "max_raw_tokens": 6699,
+    "by_dataset": {
+      "arenahard_coding": {
+        "rows": 142,
+        "exceeding_512": 45,
+        "rate_percent": 31.69,
+        "mean_raw_tokens": 585.2,
+        "max_raw_tokens": 4869
+      },
+      "arenahard_creative_writing": {
+        "rows": 140,
+        "exceeding_512": 9,
+        "rate_percent": 6.43,
+        "mean_raw_tokens": 238.8,
+        "max_raw_tokens": 6699
+      },
+      "arenahard_math": {
+        "rows": 138,
+        "exceeding_512": 14,
+        "rate_percent": 10.14,
+        "mean_raw_tokens": 227.9,
+        "max_raw_tokens": 2664
+      }
+    }
+  },
+  "validation": {
+    "rows": 104,
+    "exceeding_512": 19,
+    "exceedance_rate_percent": 18.27,
+    "mean_raw_tokens": 389.62,
+    "mean_truncated_tokens": 186.87,
+    "max_raw_tokens": 6235,
+    "by_dataset": {
+      "arenahard_coding": {
+        "rows": 35,
+        "exceeding_512": 8,
+        "rate_percent": 22.86,
+        "mean_raw_tokens": 602,
+        "max_raw_tokens": 6235
+      },
+      "arenahard_creative_writing": {
+        "rows": 35,
+        "exceeding_512": 7,
+        "rate_percent": 20,
+        "mean_raw_tokens": 284.2,
+        "max_raw_tokens": 1519
+      },
+      "arenahard_math": {
+        "rows": 34,
+        "exceeding_512": 4,
+        "rate_percent": 11.76,
+        "mean_raw_tokens": 279.6,
+        "max_raw_tokens": 2184
+      }
+    }
+  },
+  "combined": {
+    "rows": 524,
+    "exceeding_512": 87,
+    "exceedance_rate_percent": 16.6,
+    "raw_tokens_discarded_by_truncation": 93112
+  },
+  "interpretation": [
+    "Version 1 results describe the configured BGE-small embedding pipeline.",
+    "Queries longer than 512 tokens are right-truncated by the tokenizer.",
+    "This audit measures exposure to truncation, not its causal effect on routing accuracy or cost.",
+    "No Version 1 experiment outputs were modified by the audit.",
+    "Long-context evaluation is a separate Version 2 experiment."
+  ]
+}
