@@ -1,0 +1,7 @@
+split,dataset,rows,exceeding_512,rate_percent,mean_raw_tokens,max_raw_tokens
+train_fit,arenahard_coding,142,45,31.69,585.2,4869
+train_fit,arenahard_creative_writing,140,9,6.43,238.8,6699
+train_fit,arenahard_math,138,14,10.14,227.9,2664
+validation,arenahard_coding,35,8,22.86,602.0,6235
+validation,arenahard_creative_writing,35,7,20.00,284.2,1519
+validation,arenahard_math,34,4,11.76,279.6,2184
