@@ -197,15 +197,78 @@ If you use or build on this work, cite the repository:
 
 This work builds on publicly available benchmark resources and research on LLM routing and model selection. Please consult the relevant upstream sources and their license terms before reusing benchmark data.
 
-## Research 3 — Cost–Accuracy Routing Evaluation
+## Research 3 — CRE-Style Offline LLM Routing
 
-The repository also contains a separate cost–accuracy evaluation of a lightweight cluster-based LLM router.
+**Publication:** [CRE-Style Offline LLM Routing: Cost-Accuracy Evaluation and Positive-Cost Sensitivity](https://doi.org/10.5281/zenodo.25223551)  
+**Author:** Shaik Jouzia Afreen H (Project leader)  
+**Version:** 1.0.0  
+**Published:** 15 December 2026  
+**Resource type:** Publication  
+**License:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)  
+**Software repository:** [jouzia/llm-router-transfer-study](https://github.com/jouzia/llm-router-transfer-study)  
+**Kaggle notebook:** [LLM Router Transfer Study](https://www.kaggle.com/code/shaikjouziaafreenh/llm-router-transfer-study)
+
+This repository contains a separate Research 3 workstream: an empirical evaluation of a Cluster-based Routing Evaluation (CRE-style) offline comparator, focused on the trade-off between model-response quality and inference cost. It is distinct from the lexical-feature cross-benchmark transfer study described earlier in this README.
+
+### Publication abstract
+
+Cost-aware large language model (LLM) routing seeks to balance response quality against inference expenditure by dynamically dispatching queries to models with different capabilities and prices. Offline routing comparators use historical cost estimates recorded during fitting; zero-cost observations can influence fitted mean model costs.
+
+This study evaluates a CRE-style offline comparator using a fit/validation split of 420 fit observations and 104 validation observations across three benchmark datasets: `arenahard_coding`, `arenahard_creative_writing`, and `arenahard_math`. A 32-cluster routing configuration, initialized with random seed 42, is evaluated across eight cost-penalty values:
+
+`lambda ∈ {0, 0.01, 0.03, 0.1, 0.3, 1, 3, 10}`.
+
+The standard cost configuration is compared with a positive-cost sensitivity configuration. In the latter, zero-cost observations are excluded when computing fit-time mean model costs; validation costs remain unmodified.
+
+At `lambda = 0.1`, the sensitivity configuration changes 8 of 104 routing decisions. Total validation cost decreases from **$0.307563** to **$0.215809**, an observed reduction of **29.83%**. The paired-bootstrap 95% interval for absolute cost savings is **$0.028185 to $0.168312** (relative savings: **11.35% to 44.69%**). Macro accuracy changes by **−0.938 percentage points**; its paired-bootstrap 95% interval is **−3.796 to +1.471 percentage points**, which crosses zero.
+
+A complementary tokenizer audit finds that **87 of 524 queries (16.60%)** exceed the 512-token limit of `BAAI/bge-small-en-v1.5`; the exceedance rate is **31.69%** in the coding training split. The audit identifies a context-length limitation but does not quantify its effect on routing performance.
+
+These results demonstrate a cost–accuracy trade-off within the evaluated validation setup. They do not establish external generalization, production readiness, or an exact reproduction of the upstream CRE router.
+
+### Key experimental details
+
+| Item | Protocol |
+|---|---|
+| Fit observations | 420 |
+| Validation observations | 104 |
+| Benchmark datasets | ArenaHard Coding, Creative Writing, Math |
+| Clusters | 32 |
+| Random seed | 42 |
+| Cost-penalty grid | 0, 0.01, 0.03, 0.1, 0.3, 1, 3, 10 |
+| Embedding model | `BAAI/bge-small-en-v1.5` |
+| Tokenizer context limit | 512 tokens |
+| Validation design | Fit/validation; no frozen test set |
+
+### Principal result at λ = 0.1
+
+| Measure | Standard configuration | Positive-cost sensitivity |
+|---|---:|---:|
+| Macro accuracy | 70.084% | 69.146% |
+| Total validation cost | $0.307563 | $0.215809 |
+| Routing decisions changed | — | 8 / 104 |
+
+The observed macro-accuracy difference is **−0.938 percentage points** (positive-cost sensitivity minus standard). Its paired-bootstrap 95% interval crosses zero, so the experiment does not establish a statistically distinguishable accuracy reduction. The cost reduction is supported by a paired-bootstrap interval above zero for absolute savings. Bootstrap intervals are conditional on the observed validation rows and fitted policies; they are not evidence of external generalization.
+
+### Research 3 documentation
 
 - [Research 3 documentation index](./research3/README.md)
 - [Version 1 research report](./research3/RESEARCH3_VERSION_1_REPORT.md)
 - [Version 2 roadmap](./research3/RESEARCH3_VERSION_2_ROADMAP.md)
 - [BGE tokenizer audit](./research3/audits/tokenizer_audit.json)
 
-Version 1 evaluates 420 fit and 104 validation observations across ArenaHard Coding, Creative Writing, and Math. The configured BGE-small tokenizer has a 512-token limit; 87/524 queries (16.60%) exceeded it. Results are validation-only and do not establish external generalization or production performance.
+Version 1 is the completed baseline. Version 2 is planned as a separate long-context embedding evaluation; it must preserve the Version 1 artifacts and protocol for comparison. Do not interpret the roadmap as completed experimental results.
 
-This Research 3 workstream is documented separately from the earlier lexical-feature cross-benchmark transfer study above.
+### Citation
+
+**APA**
+
+Shaik Jouzia Afreen H. (2026). *CRE-Style Offline LLM Routing: Cost-Accuracy Evaluation and Positive-Cost Sensitivity* (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25223551
+
+**DOI:** [10.5281/zenodo.25223551](https://doi.org/10.5281/zenodo.25223551)  
+**Concept DOI (all versions):** [10.5281/zenodo.25223550](https://doi.org/10.5281/zenodo.25223550)
+
+### Keywords
+
+LLM routing; cost-aware routing; cluster-based routing; offline evaluation; cost–accuracy trade-off; positive-cost sensitivity; token truncation; embedding models.
+
